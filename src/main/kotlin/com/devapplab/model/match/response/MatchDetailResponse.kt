@@ -47,7 +47,9 @@ data class MatchDetailResponse(
     /** Who runs the match. Stripped for guests by `GuestMatchSanitizer`. */
     val organizer: MatchOrganizerResponse? = null,
     val whatsappGuests: List<MatchWhatsAppGuest> = emptyList(),
-    val canCompleteWithoutMvp: Boolean = false
+    val canCompleteWithoutMvp: Boolean = false,
+    /** Hours before kick-off at which held payments are charged; leaving after it keeps the payment. */
+    val captureWindowHours: Long? = null
 )
 
 @Serializable

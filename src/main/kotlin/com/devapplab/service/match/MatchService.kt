@@ -546,7 +546,12 @@ class MatchService(
             val publicId = "${Constants.BASE_FIELD_STORAGE_PATH}/${match.fieldId}/${image.imagePath}"
             image.copy(imagePath = imageService.getImageUrl(publicId))
         }
-        return AppResult.Success(detail.copy(fieldImages = resolvedImages))
+        return AppResult.Success(
+            detail.copy(
+                fieldImages = resolvedImages,
+                captureWindowHours = matchPaymentConfig.captureWindowHours
+            )
+        )
     }
 
     suspend fun getUserMatches(userId: UUID, userLat: Double?, userLon: Double?): AppResult<List<MatchSummaryResponse>> {
@@ -619,7 +624,8 @@ class MatchService(
         val responseWithImages = matchDetailResponse.copy(
             fieldImages = resolvedImages,
             teams = resolveAvatarUrls(matchDetailResponse.teams),
-            organizer = resolveOrganizer(match)
+            organizer = resolveOrganizer(match),
+            captureWindowHours = matchPaymentConfig.captureWindowHours
         )
 
         return AppResult.Success(responseWithImages)
@@ -644,7 +650,8 @@ class MatchService(
             val responseWithImages = matchDetailResponse.copy(
                 fieldImages = resolvedImages,
                 teams = resolveAvatarUrls(matchDetailResponse.teams),
-                organizer = resolveOrganizer(match)
+                organizer = resolveOrganizer(match),
+                captureWindowHours = matchPaymentConfig.captureWindowHours
             )
 
             val response = AppResult.Success(responseWithImages)
@@ -1352,7 +1359,8 @@ class MatchService(
                             publishableKey = null,
                             reservationTtlMs = RESERVATION_TTL.inWholeMilliseconds,
                             reusedExistingPayment = true,
-                            existingPaymentStatus = confirmedPayment.status
+                            existingPaymentStatus = confirmedPayment.status,
+                            captureWindowHours = matchPaymentConfig.captureWindowHours
                         )
                     )
                 }
@@ -1426,7 +1434,8 @@ class MatchService(
                             publishableKey = paymentResult.data.publishableKey,
                             reservationTtlMs = RESERVATION_TTL.inWholeMilliseconds,
                             reusedExistingPayment = false,
-                            existingPaymentStatus = null
+                            existingPaymentStatus = null,
+                            captureWindowHours = matchPaymentConfig.captureWindowHours
                         )
                     )
 

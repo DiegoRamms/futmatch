@@ -56,7 +56,7 @@ Dependiendo de cuánto tiempo falte para el inicio del partido, el comportamient
 * La ventana de captura se configura con `MATCH_PAYMENT_CAPTURE_WINDOW_HOURS` y por defecto es de **6 horas**.
 * **Fuera de la ventana de captura:** El sistema solo **autoriza** el pago (dinero retenido en la tarjeta del usuario, método `MANUAL`). El job lo captura al entrar en la ventana configurada; corre cada 15 minutos.
 * **Dentro de la ventana de captura:** Los pagos nuevos se **cobran** al confirmar el pago (método `AUTOMATIC`).
-* La misma configuración también determina la regla de preservación del pago cuando el jugador sale del partido. Si se configura en 24 horas, aplica en ambos flujos.
+* La misma configuración también determina la regla de preservación del pago cuando el jugador sale del partido: dentro de la ventana puede salir, pero su pago confirmado se conserva (sin reembolso) salvo que el partido se cancele. Si se configura en 24 horas, aplica en ambos flujos. La API expone el valor como `captureWindowHours` en el detalle del partido y en la respuesta de unirse.
 
 ---
 
