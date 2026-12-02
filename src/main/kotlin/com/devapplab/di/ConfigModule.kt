@@ -1,5 +1,6 @@
 package com.devapplab.di
 
+import com.devapplab.service.payment.CaptureWindowProvider
 import com.devapplab.model.EmailConfig
 import com.devapplab.model.EmailDomainPolicyConfig
 import com.devapplab.model.AppCheckConfig
@@ -99,7 +100,14 @@ val configModule = module {
                 ?.getString()
                 ?.toLongOrNull()
                 ?: 120,
-            captureWindowHours = config.propertyOrNull("match.payment.captureWindowHours")
+            captureWindowHoursSource = get<CaptureWindowProvider>()::hours
+        )
+    }
+
+    single {
+        val config = get<ApplicationConfig>()
+        CaptureWindowProvider(
+            fallbackHours = config.propertyOrNull("match.payment.captureWindowHours")
                 ?.getString()
                 ?.toLongOrNull()
                 ?.takeIf { it > 0 }

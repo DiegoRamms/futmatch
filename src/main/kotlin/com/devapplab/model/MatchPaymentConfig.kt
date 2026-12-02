@@ -1,6 +1,9 @@
 package com.devapplab.model
 
-data class MatchPaymentConfig(
+class MatchPaymentConfig(
     val maxJoinPaymentWindowHours: Long,
-    val captureWindowHours: Long
-)
+    private val captureWindowHoursSource: () -> Long
+) {
+    /** Read on every access: it follows Firebase Remote Config (see CaptureWindowProvider). */
+    val captureWindowHours: Long get() = captureWindowHoursSource()
+}

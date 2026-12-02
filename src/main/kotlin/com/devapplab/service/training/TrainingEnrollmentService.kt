@@ -29,7 +29,7 @@ class TrainingEnrollmentService(
     private val config: MatchPaymentConfig
 ) {
     private val logger = LoggerFactory.getLogger(javaClass)
-    private val captureWindow = config.captureWindowHours.hours.inWholeMilliseconds
+    private val captureWindow get() = config.captureWindowHours.hours.inWholeMilliseconds
 
     suspend fun join(training: UUID, player: UUID, locale: Locale): AppResult<JoinMatchResponse> {
         val result = repository.reserve(

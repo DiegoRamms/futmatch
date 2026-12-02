@@ -16,5 +16,7 @@ data class JoinMatchResponse(
     val publishableKey: String?,
     val reservationTtlMs: Long,
     val reusedExistingPayment: Boolean = false,
-    val existingPaymentStatus: PaymentAttemptStatus? = null
+    val existingPaymentStatus: PaymentAttemptStatus? = null,
+    /** Hours before kick-off at which held payments are charged; leaving after it keeps the payment. */
+    val captureWindowHours: Long? = null
 )
